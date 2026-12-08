@@ -1,0 +1,115 @@
+/* Reset, design tokens and the page background. Every colour, font and
+   size used elsewhere comes from the custom properties below. */
+
+:root {
+  --font-ui: 'Lato', 'Carlito', 'Segoe UI', Arial, sans-serif;
+  --font-editor: 'Lato', 'Carlito', 'Segoe UI', Arial, sans-serif;
+  --editor-font: var(--font-editor);
+  --editor-size: 18px;
+
+  --bg-from: #3b7ea6;
+  --bg-mid: #7ba7ad;
+  --bg-to: #d6deb2;
+
+  --window-bg: #fff;
+  --window-shadow: 0 2px 14px rgba(20, 40, 50, 0.3);
+  --window-radius: 4px;
+
+  --titlebar-top: #e9e9e9;
+  --titlebar-bottom: #d6d6d6;
+  --titlebar-border: #bdbdbd;
+  --titlebar-text: #4a4038;
+
+  --chrome-bg: #fafafa;
+  --chrome-line: #d4d4d4;
+  --chrome-text: #333;
+  --chrome-muted: #6b6b6b;
+  --chrome-disabled: #b4b4b4;
+  --hover-bg: #e6eaed;
+  --pressed-bg: #dcdcdc;
+  --pressed-border: #c4c4c4;
+
+  --menu-bg: #f9f9f9;
+  --menu-border: #c6c6c6;
+  --menu-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+
+  --editor-bg: #fff;
+  --editor-text: #111;
+  --match-bg: #ffe27a;
+  --match-current: #f2a33a;
+
+  --tab-bg: #e9e9e9;
+  --tab-active-bg: #fff;
+  --input-bg: #fff;
+  --input-border: #b9b9b9;
+  --focus: #1f64a0;
+  --tooltip-bg: #333;
+  --tooltip-text: #fff;
+  --error: #b3261e;
+
+  --menu-fade: 120ms;
+  --tooltip-delay: 350ms;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font: 15px/1.3 var(--font-ui);
+  color: var(--chrome-text);
+  background: linear-gradient(155deg, var(--bg-from) 0%, var(--bg-mid) 45%, var(--bg-to) 100%) fixed;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: default;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.caret {
+  display: inline-block;
+  margin-left: 5px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom-width: 0;
+}

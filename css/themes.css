@@ -1,0 +1,108 @@
+/* Dark palette. It is declared twice: once for an explicit choice made in
+   View > Dark mode, once for the system setting when no choice was made. */
+
+:root[data-theme='dark'] {
+  --bg-from: #0d1a2c;
+  --bg-mid: #1b2a3c;
+  --bg-to: #36444f;
+  --window-bg: #1f2226;
+  --window-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  --titlebar-top: #3b3f44;
+  --titlebar-bottom: #2f3236;
+  --titlebar-border: #1a1c1f;
+  --titlebar-text: #e8e2da;
+  --chrome-bg: #2a2d31;
+  --chrome-line: #44484e;
+  --chrome-text: #e4e4e4;
+  --chrome-muted: #a3a8ae;
+  --chrome-disabled: #666b71;
+  --hover-bg: #3a3e44;
+  --pressed-bg: #43474d;
+  --pressed-border: #565b62;
+  --menu-bg: #2a2d31;
+  --menu-border: #4a4f56;
+  --menu-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --editor-bg: #1f2226;
+  --editor-text: #e8e8e8;
+  --match-bg: #6b5a18;
+  --match-current: #a8691c;
+  --tab-bg: #25282c;
+  --tab-active-bg: #1f2226;
+  --input-bg: #1f2226;
+  --input-border: #565b62;
+  --focus: #6cb0e0;
+  --tooltip-bg: #101214;
+  --error: #ff8a80;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-from: #0d1a2c;
+    --bg-mid: #1b2a3c;
+    --bg-to: #36444f;
+    --window-bg: #1f2226;
+    --window-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+    --titlebar-top: #3b3f44;
+    --titlebar-bottom: #2f3236;
+    --titlebar-border: #1a1c1f;
+    --titlebar-text: #e8e2da;
+    --chrome-bg: #2a2d31;
+    --chrome-line: #44484e;
+    --chrome-text: #e4e4e4;
+    --chrome-muted: #a3a8ae;
+    --chrome-disabled: #666b71;
+    --hover-bg: #3a3e44;
+    --pressed-bg: #43474d;
+    --pressed-border: #565b62;
+    --menu-bg: #2a2d31;
+    --menu-border: #4a4f56;
+    --menu-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --editor-bg: #1f2226;
+    --editor-text: #e8e8e8;
+    --match-bg: #6b5a18;
+    --match-current: #a8691c;
+    --tab-bg: #25282c;
+    --tab-active-bg: #1f2226;
+    --input-bg: #1f2226;
+    --input-border: #565b62;
+    --focus: #6cb0e0;
+    --tooltip-bg: #101214;
+    --error: #ff8a80;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] .tab {
+  background: #303338;
+}
+
+:root[data-theme='dark'] .find__button,
+:root[data-theme='dark'] .find__toggle,
+:root[data-theme='dark'] .button {
+  background: #34383d;
+}
+
+:root[data-theme='dark'] .find__toggle[aria-pressed='true'],
+:root[data-theme='dark'] .button--primary {
+  background: #2f4a60;
+  border-color: #6cb0e0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tab {
+    background: #303338;
+  }
+
+  :root:not([data-theme='light']) .find__button,
+  :root:not([data-theme='light']) .find__toggle,
+  :root:not([data-theme='light']) .button {
+    background: #34383d;
+  }
+
+  :root:not([data-theme='light']) .find__toggle[aria-pressed='true'],
+  :root:not([data-theme='light']) .button--primary {
+    background: #2f4a60;
+    border-color: #6cb0e0;
+  }
+}
