@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Notepad</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-new" viewBox="0 0 16 16"><path d="M3.5 1.5h6l3 3v10h-9zM9.5 1.5v3h3" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-open" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 3h5l1.5 1.5H15V13.5H1zM7.4 10a2 2 0 1 0 4 0a2 2 0 1 0-4 0z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 2h10.5L14 3.5V14H2zM4.5 3v3h6V3zM4.5 9v5h7V9z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 16 16"><path d="M4 1.5h8v3H4zM1.5 5.5h13v6H12V10H4v1.5H1.5zM5 11h6v3.5H5z"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="4.2" cy="12" r="2"/><circle cx="11.8" cy="12" r="2"/><path d="M5.3 10.3 11 2M10.7 10.3 5 2"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.5 1.5h5l2.5 2.5v6.5H5.5zM3 4.5v10h7.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M3 3h10v12H3zM5 5.5h6V13H5z"/><path d="M5.5 1h5v3h-5z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 16 16"><path d="M6.2 3 1.5 7.5 6.2 12V9.2c3.3-.2 5.6.8 7.3 3.8-.2-5-3-7.4-7.3-7.2z"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 16 16"><path transform="matrix(-1 0 0 1 16 0)" d="M6.2 3 1.5 7.5 6.2 12V9.2c3.3-.2 5.6.8 7.3 3.8-.2-5-3-7.4-7.3-7.2z"/></symbol>
+    <symbol id="i-find" viewBox="0 0 16 16"><path d="M2 6.5 3.7 2h2.6l.7 4.5V14H2zM14 6.5 12.3 2H9.7L9 6.5V14h5zM6.5 8h3v2h-3z"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 16 16"><path d="M1 1h5L4.4 2.6 6.8 5 5 6.8 2.6 4.4 1 6z"/><path transform="matrix(-1 0 0 1 16 0)" d="M1 1h5L4.4 2.6 6.8 5 5 6.8 2.6 4.4 1 6z"/><path transform="matrix(1 0 0 -1 0 16)" d="M1 1h5L4.4 2.6 6.8 5 5 6.8 2.6 4.4 1 6z"/><path transform="matrix(-1 0 0 -1 16 16)" d="M1 1h5L4.4 2.6 6.8 5 5 6.8 2.6 4.4 1 6z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="window" id="window">
+    <header class="titlebar">
+      <h1 class="titlebar__text">Online Notepad</h1>
+    </header>
+
+    <nav class="menubar" aria-label="Main menu">
+      <ul class="menubar__list" role="menubar" id="menubar">
+        <li class="menubar__item" role="none">
+          <button class="menubar__button" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-file">File<span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" role="menu" id="menu-file" aria-label="File">
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.new"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg><span class="menu__label">New document</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.save"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span class="menu__label">Save</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.open"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg><span class="menu__label">Open...</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span class="menu__label">Print</span><span class="menu__shortcut"></span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.exportMd"><span class="menu__label">Export as Markdown</span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.exportHtml"><span class="menu__label">Export as HTML</span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.exportPdf"><span class="menu__label">Export as PDF</span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="file.history"><span class="menu__label">Version history...</span></button></li>
+          </ul>
+        </li>
+        <li class="menubar__item" role="none">
+          <button class="menubar__button" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-edit">Edit<span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" role="menu" id="menu-edit" aria-label="Edit">
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="edit.undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span class="menu__label">Undo</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="edit.redo" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg><span class="menu__label">Redo</span><span class="menu__shortcut"></span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="edit.cut"><svg class="icon" aria-hidden="true"><use href="#i-cut"/></svg><span class="menu__label">Cut</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="edit.copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="menu__label">Copy</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="edit.paste"><svg class="icon" aria-hidden="true"><use href="#i-paste"/></svg><span class="menu__label">Paste</span><span class="menu__shortcut"></span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="edit.selectAll"><span class="menu__label">Select all</span><span class="menu__shortcut"></span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="edit.find"><span class="menu__label">Find and replace</span><span class="menu__shortcut"></span></button></li>
+          </ul>
+        </li>
+        <li class="menubar__item" role="none">
+          <button class="menubar__button" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-insert">Insert<span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" role="menu" id="menu-insert" aria-label="Insert">
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="insert.datetime"><span class="menu__label">Date and time</span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="insert.rule"><span class="menu__label">Horizontal line</span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="insert.chars"><span class="menu__label">Special characters...</span></button></li>
+          </ul>
+        </li>
+        <li class="menubar__item" role="none">
+          <button class="menubar__button" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-view">View<span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" role="menu" id="menu-view" aria-label="View">
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="view.fullscreen"><span class="menu__label">Fullscreen</span><span class="menu__shortcut"></span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="view.zoomIn"><span class="menu__label">Zoom in</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="view.zoomOut"><span class="menu__label">Zoom out</span><span class="menu__shortcut"></span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="view.zoomReset"><span class="menu__label">Reset zoom</span><span class="menu__shortcut"></span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="true" data-command="view.wrap"><span class="menu__label">Word wrap</span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="true" data-command="view.spellcheck"><span class="menu__label">Spellcheck</span></button></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitemcheckbox" aria-checked="false" data-command="view.dark"><span class="menu__label">Dark mode</span></button></li>
+          </ul>
+        </li>
+        <li class="menubar__item" role="none">
+          <button class="menubar__button" type="button" role="menuitem" aria-haspopup="true" aria-expanded="false" aria-controls="menu-help">Help<span class="caret" aria-hidden="true"></span></button>
+          <ul class="menu" role="menu" id="menu-help" aria-label="Help">
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="help.shortcuts"><span class="menu__label">Shortcuts</span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="help.homepage"><span class="menu__label">Homepage</span></button></li>
+            <li class="menu__separator" role="separator"></li>
+            <li role="none"><button class="menu__item" type="button" role="menuitem" data-command="help.reset"><span class="menu__label">Reset app data</span></button></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="toolbar" role="toolbar" aria-label="Toolbar" id="toolbar">
+      <div class="toolbar__group">
+        <button class="tool" type="button" data-command="file.new" data-tooltip="New document" aria-label="New document"><svg class="icon" aria-hidden="true"><use href="#i-new"/></svg></button>
+        <button class="tool" type="button" data-command="file.open" data-tooltip="Open" aria-label="Open"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></button>
+        <button class="tool" type="button" data-command="file.save" data-tooltip="Save" aria-label="Save"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+        <button class="tool" type="button" data-command="file.print" data-tooltip="Print" aria-label="Print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg></button>
+      </div>
+      <div class="toolbar__group">
+        <button class="tool" type="button" data-command="edit.cut" data-tooltip="Cut" aria-label="Cut"><svg class="icon" aria-hidden="true"><use href="#i-cut"/></svg></button>
+        <button class="tool" type="button" data-command="edit.copy" data-tooltip="Copy" aria-label="Copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+        <button class="tool" type="button" data-command="edit.paste" data-tooltip="Paste" aria-label="Paste"><svg class="icon" aria-hidden="true"><use href="#i-paste"/></svg></button>
+      </div>
+      <div class="toolbar__group">
+        <button class="tool" type="button" data-command="edit.undo" data-tooltip="Undo" aria-label="Undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button class="tool" type="button" data-command="edit.redo" data-tooltip="Redo" aria-label="Redo" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-redo"/></svg></button>
+      </div>
+      <div class="toolbar__group">
+        <button class="tool" type="button" data-command="edit.find" data-tooltip="Find and replace" aria-label="Find and replace"><svg class="icon" aria-hidden="true"><use href="#i-find"/></svg></button>
+      </div>
+      <div class="toolbar__group">
+        <div class="dropdown dropdown--family" id="font-family">
+          <button class="dropdown__button" type="button" aria-haspopup="listbox" aria-expanded="false">Font Family<span class="caret" aria-hidden="true"></span></button>
+          <ul class="dropdown__list" role="listbox" aria-label="Font Family"></ul>
+        </div>
+        <div class="dropdown dropdown--size" id="font-size">
+          <button class="dropdown__button" type="button" aria-haspopup="listbox" aria-expanded="false">Font Sizes<span class="caret" aria-hidden="true"></span></button>
+          <ul class="dropdown__list" role="listbox" aria-label="Font Sizes"></ul>
+        </div>
+      </div>
+      <div class="toolbar__group">
+        <button class="tool" type="button" data-command="view.fullscreen" data-tooltip="Fullscreen" aria-label="Fullscreen"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+      </div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <div class="tabs__list" role="tablist" aria-label="Notes"></div>
+      <button class="tabs__add" type="button" aria-label="New document"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+
+    <section class="find" id="find" hidden aria-label="Find and replace">
+      <label class="find__field"><span>Find</span><input type="text" name="find" autocomplete="off" spellcheck="false"></label>
+      <label class="find__field"><span>Replace</span><input type="text" name="replace" autocomplete="off" spellcheck="false"></label>
+      <span class="find__count" id="find-count" role="status"></span>
+      <div class="find__group">
+        <button class="find__button" type="button" data-action="prev">Previous</button>
+        <button class="find__button" type="button" data-action="next">Next</button>
+        <button class="find__button" type="button" data-action="replace">Replace</button>
+        <button class="find__button" type="button" data-action="replaceAll">Replace all</button>
+      </div>
+      <div class="find__group">
+        <button class="find__toggle" type="button" data-option="matchCase" aria-pressed="false" title="Match case" aria-label="Match case">Aa</button>
+        <button class="find__toggle" type="button" data-option="wholeWord" aria-pressed="false" title="Whole word" aria-label="Whole word">Word</button>
+        <button class="find__toggle" type="button" data-option="regex" aria-pressed="false" title="Regular expression" aria-label="Regular expression">.*</button>
+      </div>
+      <button class="find__close" type="button" data-action="close" aria-label="Close find and replace"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </section>
+
+    <main class="editor" id="editor">
+      <pre class="editor__highlights" id="highlights" aria-hidden="true"></pre>
+      <textarea class="editor__input" id="document" aria-label="Document text"></textarea>
+    </main>
+
+    <footer class="statusbar">
+      <span class="statusbar__message" id="status-message" role="status" aria-live="polite"></span>
+      <span class="statusbar__stats">
+        <span id="status-selection"></span>
+        <span id="status-position"></span>
+        <span id="status-words"></span>
+        <span id="status-chars"></span>
+      </span>
+    </footer>
+  </div>
+
+  <dialog class="dialog" id="dialog-shortcuts" aria-labelledby="dialog-shortcuts-title">
+    <h2 class="dialog__title" id="dialog-shortcuts-title">Shortcuts</h2>
+    <div class="dialog__body"><table class="shortcut-table"><tbody id="shortcuts-body"></tbody></table></div>
+    <div class="dialog__footer"><button class="button" type="button" data-close>Close</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-history" aria-labelledby="dialog-history-title">
+    <h2 class="dialog__title" id="dialog-history-title">Version history</h2>
+    <div class="dialog__body"><ul class="history-list" id="history-list"></ul></div>
+    <div class="dialog__footer"><button class="button" type="button" data-close>Close</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-chars" aria-labelledby="dialog-chars-title">
+    <h2 class="dialog__title" id="dialog-chars-title">Special characters</h2>
+    <div class="dialog__body"><div class="char-grid" id="char-grid"></div></div>
+    <div class="dialog__footer"><button class="button" type="button" data-close>Close</button></div>
+  </dialog>
+
+  <dialog class="dialog" id="dialog-confirm" aria-labelledby="dialog-confirm-title">
+    <form method="dialog">
+      <h2 class="dialog__title" id="dialog-confirm-title"></h2>
+      <div class="dialog__body"><p id="dialog-confirm-message"></p></div>
+      <div class="dialog__footer">
+        <button class="button" type="submit" value="cancel">Cancel</button>
+        <button class="button button--primary" type="submit" value="ok" id="dialog-confirm-ok">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+</body>
+</html>

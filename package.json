@@ -1,0 +1,12 @@
+{
+  "name": "online-notepad",
+  "version": "1.0.0",
+  "description": "A browser-based plain-text editor modelled on onlinenotepad.org, with tabs, autosave and find and replace.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  }
+}
