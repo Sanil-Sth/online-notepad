@@ -1,6 +1,7 @@
 # Online Notepad
 
 A browser-based plain-text editor modelled on onlinenotepad.org/notepad, built with vanilla HTML, CSS and JavaScript modules. It keeps the original's desktop-style window, menus and toolbar, and adds tabs, autosave, a real find and replace panel, version history and dark mode. There is no build step and no runtime dependency.
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/770c56f1-8521-42e4-b217-bdd5903dc70e" />
 
 ## Features
 
